@@ -12,3 +12,4 @@ Matric Number: A24CS0073
 - Lab 04 - Biological Collection
 - Lab 05 - Function and Modules
 - Lab 06 - Files and Exception
+- Lab 07 - Object-oriented programming
