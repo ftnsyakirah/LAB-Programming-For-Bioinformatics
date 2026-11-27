@@ -1,6 +1,6 @@
 # SECB3203 Lab 7 - Object-oriented programming
 
-Student: <Student:  Fatin Syakirah Binti Muhamad Hardon, A24CS0073
+Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Setup
     python -m venv .venv
@@ -19,3 +19,4 @@ Student: <Student:  Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Notes
 All data are synthetic. Write here one design decision you made and why.
+I chose to validate DNA sequences when creating a DNASequence object so only valid DNA data can be stored in an object and prevents errors later in the program.
