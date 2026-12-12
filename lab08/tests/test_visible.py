@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from arrays import cpm, log2p, top_variable, zscore_rows
+from src.arrays import cpm, log2p, top_variable, zscore_rows
 
 
 def test_cpm_visible():
