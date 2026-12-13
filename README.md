@@ -13,3 +13,4 @@ Matric Number: A24CS0073
 - Lab 05 - Function and Modules
 - Lab 06 - Files and Exception
 - Lab 07 - Object-oriented programming
+- Lab 08 - NumPy for a Gene Count Matrix
