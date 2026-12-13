@@ -1,6 +1,6 @@
 # SECB3203 Lab 8 - NumPy
 
-Student: <name, matric no>
+Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Setup
     python -m venv .venv
@@ -19,3 +19,4 @@ Student: <name, matric no>
 
 ## Notes
 All data are synthetic. Write here which gene is the most variable before and after log2p(cpm(counts)).
+The most variable gene before normalization was gene_I (gene 9). After applying log2p(cpm(counts)), the most variable gene changed to gene_C (gene 3). 
