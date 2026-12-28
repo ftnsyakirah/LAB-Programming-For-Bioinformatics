@@ -72,14 +72,61 @@ def validate_table(df: pd.DataFrame) -> list[str]:
 
 
 def clean_expression(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Return (cleaned copy, log). The input is never modified.
+    """Clean expression data without modifying the original DataFrame."""
 
-    Order matters: normalise ids and labels, convert numbers, resolve
-    duplicates (keep the most complete row, first on a tie), drop impossible
-    rows (negative expression, unknown condition), then fill remaining gaps
-    with the column median.
-    """
-    raise NotImplementedError("TODO: implement clean_expression")
+    cleaned = df.copy()
+    rows_in = len(cleaned)
+
+    # 1. Normalise sample IDs and condition labels
+    cleaned["sample"] = cleaned["sample"].str.strip().str.upper()
+    cleaned["condition"] = cleaned["condition"].str.strip().str.lower()
+
+    # 2. Convert gene columns to numeric
+    genes = _gene_columns(cleaned)
+
+    for gene in genes:
+        cleaned[gene] = pd.to_numeric(cleaned[gene], errors="coerce")
+
+    # 3. Remove duplicate samples, keeping the most complete row
+    cleaned["_missing_count"] = cleaned[genes].isna().sum(axis=1)
+
+    cleaned = cleaned.sort_values(
+        "_missing_count", kind="stable"
+    ).drop_duplicates(subset="sample", keep="first")
+
+    duplicates_removed = rows_in - len(cleaned)
+
+    cleaned = cleaned.drop(columns="_missing_count")
+
+    # 4. Remove rows with negative values or invalid conditions
+    negative_mask = (cleaned[genes] < 0).any(axis=1)
+    invalid_condition = ~cleaned["condition"].isin(VALID_CONDITIONS)
+
+    invalid_mask = negative_mask | invalid_condition
+    invalid_removed = int(invalid_mask.sum())
+
+    cleaned = cleaned.loc[~invalid_mask].copy()
+
+    # 5. Fill missing gene values using column median
+    missing_filled = int(cleaned[genes].isna().sum().sum())
+
+    for gene in genes:
+        median = cleaned[gene].median()
+        cleaned[gene] = cleaned[gene].fillna(median)
+
+    # Restore original row order and reset index
+    cleaned = cleaned.sort_index().reset_index(drop=True)
+
+    # Create cleaning log
+    log = {
+        "rows_in": rows_in,
+        "rows_out": len(cleaned),
+        "duplicates_removed": duplicates_removed,
+        "invalid_removed": invalid_removed,
+        "missing_filled": missing_filled,
+    }
+
+    return cleaned, log
 
 
 def merge_metadata(expr: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
