@@ -21,3 +21,5 @@ Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Notes
 All data are synthetic. Write here one thing you changed after looking at your own figure.
+
+I checked that the bar chart starts at zero so the differences between the counts are not misleading.
