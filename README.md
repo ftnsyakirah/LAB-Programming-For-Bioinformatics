@@ -14,3 +14,5 @@ Matric Number: A24CS0073
 - Lab 06 - Files and Exception
 - Lab 07 - Object-oriented programming
 - Lab 08 - NumPy for a Gene Count Matrix
+- Lab 09 - Pandas for Sample Tables
+- Lab 10 - Visualization with Matplotlib
