@@ -1,6 +1,7 @@
 # SECB3203 Lab 9 - Pandas
 
-Student: <name, matric no>
+Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
+
 
 ## Setup
     python -m venv .venv
@@ -19,3 +20,17 @@ Student: <name, matric no>
 
 ## Notes
 All data are synthetic. Write here the cleaning log of expression_raw.csv and one thing you would ask the collaborator.
+
+Cleaning log:
+
+{
+    'rows_in': 25,
+    'rows_out': 23,
+    'duplicates_removed': 1,
+    'invalid_removed': 1,
+    'missing_filled': 2
+}
+
+Question for collaborator:
+
+Should missing gene expression values be filled with the median, or should we remove rows containing missing values?
