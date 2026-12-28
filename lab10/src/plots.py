@@ -24,7 +24,14 @@ def plot_gc_histogram(values, ax=None):
 
 def plot_group_scatter(df, x: str, y: str, group: str, ax=None):
     """Scatter plot of two columns, one colour per group, with a legend."""
-    raise NotImplementedError("TODO: implement plot_group_scatter")
+    ax = _axes(ax)
+    for name, sub in df.groupby(group):
+        ax.scatter(sub[x], sub[y], label=str(name), alpha=0.8)
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+    ax.set_title(f"{y} vs {x}")
+    ax.legend(title=group)
+    return ax
 
 
 def plot_qc_counts(counts: dict[str, int], ax=None):
