@@ -36,7 +36,13 @@ def plot_group_scatter(df, x: str, y: str, group: str, ax=None):
 
 def plot_qc_counts(counts: dict[str, int], ax=None):
     """Bar chart of QC decisions; the y axis starts at zero."""
-    raise NotImplementedError("TODO: implement plot_qc_counts")
+    ax = _axes(ax)
+    labels = list(counts)
+    ax.bar(labels, [counts[k] for k in labels], color=BRAND)
+    ax.set_ylabel("Number of records")
+    ax.set_title("QC decisions")
+    ax.set_ylim(bottom=0)
+    return ax
 
 
 def save_figure(fig, path, dpi: int = 300) -> Path:
