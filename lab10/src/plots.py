@@ -14,7 +14,12 @@ def _axes(ax):
 
 def plot_gc_histogram(values, ax=None):
     """Histogram of GC percentage values."""
-    raise NotImplementedError("TODO: implement plot_gc_histogram")
+    ax = _axes(ax)
+    ax.hist(values, bins=10, color=BRAND, edgecolor="white")
+    ax.set_xlabel("GC content (%)")
+    ax.set_ylabel("Number of records")
+    ax.set_title("GC content distribution")
+    return ax
 
 
 def plot_group_scatter(df, x: str, y: str, group: str, ax=None):
