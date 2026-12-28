@@ -1,6 +1,6 @@
 # SECB3203 Lab 10 - Visualization
 
-Student: <name, matric no>
+Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Setup
     python -m venv .venv
