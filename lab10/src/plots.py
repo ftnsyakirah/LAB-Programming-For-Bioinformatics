@@ -47,4 +47,7 @@ def plot_qc_counts(counts: dict[str, int], ax=None):
 
 def save_figure(fig, path, dpi: int = 300) -> Path:
     """Save a figure, creating the parent folder, and return the path."""
-    raise NotImplementedError("TODO: implement save_figure")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    return path
