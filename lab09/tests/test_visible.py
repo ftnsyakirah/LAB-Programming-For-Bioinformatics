@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from tables import clean_expression, group_summary, load_expression, merge_metadata, to_long, validate_table
+from src.tables import clean_expression, group_summary, load_expression, merge_metadata, to_long, validate_table
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
