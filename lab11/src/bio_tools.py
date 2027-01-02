@@ -30,7 +30,15 @@ def gc_table(records) -> list[dict]:
 
 def pairwise_score(a: str, b: str, mode: str = "global") -> float:
     """Alignment score with match +2, mismatch -1, gap open -2, gap extend -0.5."""
-    raise NotImplementedError("TODO: implement pairwise_score")
+    if mode not in ("global", "local"):
+        raise ValueError("mode must be 'global' or 'local'")
+    aligner = PairwiseAligner()
+    aligner.mode = mode
+    aligner.match_score = 2.0
+    aligner.mismatch_score = -1.0
+    aligner.open_gap_score = -2.0
+    aligner.extend_gap_score = -0.5
+    return float(aligner.score(a.upper(), b.upper()))
 
 
 def find_orfs(seq: str, min_aa: int = 30) -> list[tuple[int, int, str]]:
