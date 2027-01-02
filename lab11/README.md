@@ -20,3 +20,5 @@ Student: Fatin Syakirah Binti Muhamad Hardon, A24CS0073
 
 ## Notes
 All data are synthetic. Write here one case where my own code and Biopython disagree, and why.
+
+I noticed that my code handles incomplete codons differently from Biopython. My code removes the extra bases before translating, while Biopython may give a warning. This is because I wanted my function to translate only complete codons without showing warnings.
