@@ -9,17 +9,23 @@ from Bio.SeqUtils import gc_fraction
 
 def read_records(path, fmt: str = "fasta") -> list:
     """Read all records of a file in the given format (fasta, fastq, genbank...)."""
-    raise NotImplementedError("TODO: implement read_records")
+    return list(SeqIO.parse(path, fmt))
 
 
 def translate_record(record, to_stop: bool = True) -> str:
     """Translate a record; trailing bases that do not fill a codon are ignored."""
-    raise NotImplementedError("TODO: implement translate_record")
+    seq = str(record.seq)
+    seq = seq[:len(seq//3 * 3)]  # truncate to multiple of 3
+    return str(Seq(seq).translate(to_stop=to_stop))
 
 
 def gc_table(records) -> list[dict]:
     """One row per record with id, length and GC percentage (2 decimals)."""
-    raise NotImplementedError("TODO: implement gc_table")
+    return [
+        {"id": r.id, "length": len(r.seq),
+         "gc_percent": round(gc_fraction(r.seq) * 100, 2)}
+        for r in records
+    ]
 
 
 def pairwise_score(a: str, b: str, mode: str = "global") -> float:
