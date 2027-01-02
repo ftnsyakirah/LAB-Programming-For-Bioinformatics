@@ -14,9 +14,9 @@ def read_records(path, fmt: str = "fasta") -> list:
 
 def translate_record(record, to_stop: bool = True) -> str:
     """Translate a record; trailing bases that do not fill a codon are ignored."""
-    seq = str(record.seq)
-    seq = seq[:len(seq//3 * 3)]  # truncate to multiple of 3
-    return str(Seq(seq).translate(to_stop=to_stop))
+    seq = record.seq
+    seq = seq[: len(seq) // 3 * 3]
+    return str(seq.translate(to_stop=to_stop))
 
 
 def gc_table(records) -> list[dict]:
@@ -42,16 +42,68 @@ def pairwise_score(a: str, b: str, mode: str = "global") -> float:
 
 
 def find_orfs(seq: str, min_aa: int = 30) -> list[tuple[int, int, str]]:
-    """Find ATG...stop open reading frames on both strands.
+    """Find ORFs in all three reading frames on both DNA strands.
 
-    Returns (start, strand, protein) tuples sorted by strand then start. start
-    is the 0-based nucleotide index on that strand (the reverse complement for
-    strand -1). Only ORFs that end in a stop codon and have at least min_aa
-    amino acids are reported.
+    An ORF starts at the first M within a stop-to-stop region
+    and ends at the next stop codon.
+
+    The start position is 0-based on the strand being examined.
+    Only complete ORFs with at least min_aa amino acids are returned.
     """
-    raise NotImplementedError("TODO: implement find_orfs")
+    results = []
+
+    dna = Seq(seq.upper())
+
+    strands = [
+        (1, dna),
+        (-1, dna.reverse_complement())
+    ]
+
+    for strand, sequence in strands:
+        for frame in range(3):
+
+            frame_seq = sequence[frame:]
+            frame_seq = frame_seq[:len(frame_seq) // 3 * 3]
+
+            protein = str(frame_seq.translate())
+
+            aa_index = 0
+
+            parts = protein.split("*")
+
+            for part in parts[:-1]:
+
+                m_pos = part.find("M")
+
+                if m_pos != -1:
+
+                    orf_protein = part[m_pos:]
+
+                    if len(orf_protein) >= min_aa:
+
+                        start = frame + 3 * (aa_index + m_pos)
+
+                        results.append(
+                            (start, strand, orf_protein)
+                        )
+
+                aa_index += len(part) + 1
+
+    results.sort(key=lambda x: (-x[1], x[0]))
+
+    return results
 
 
 def filter_fastq(in_path, out_path, min_mean_q: float = 20.0) -> int:
     """Keep reads whose mean Phred quality is at least min_mean_q; return how many."""
-    raise NotImplementedError("TODO: implement filter_fastq")
+    kept = [
+        rec
+        for rec in SeqIO.parse(in_path, "fastq")
+        if sum(rec.letter_annotations["phred_quality"])
+        / len(rec)
+        >= min_mean_q
+    ]
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    SeqIO.write(kept, out_path, "fastq")
+    return len(kept)
